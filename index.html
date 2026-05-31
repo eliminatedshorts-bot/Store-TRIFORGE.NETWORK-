@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TRIFORGE NETWORK | Official Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #05070c;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Blue & Red Theme */
+        :root {
+            --primary-blue: #1e40f0;
+            --primary-red: #dc2626;
+            --card-bg: #0f111a;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: #0b0d14;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid #1e2a3a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-small {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-small img {
+            height: 45px;
+            border-radius: 12px;
+        }
+
+        .logo-small span {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #fff, var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Social Icons in Top Bar */
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-icons a {
+            color: #cbd5ff;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        /* TRIPLE LINE (Hamburger) MENU BUTTON */
+        .menu-toggle {
+            background: var(--primary-blue);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-toggle:hover {
+            background: var(--primary-red);
+            transform: scale(1.02);
+        }
+
+        .menu-toggle span {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Dropdown Category Menu */
+        .category-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 55px;
+            right: 0;
+            background: #0f111a;
+            min-width: 220px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border: 1px solid var(--primary-blue);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: #eef2ff;
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+
+        .dropdown-content a i {
+            width: 24px;
+            color: var(--primary-red);
+        }
+
+        .dropdown-content a:hover {
+            background: var(--primary-blue);
+        }
+
+        .show {
+            display: block;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            width: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid var(--primary-blue);
+        }
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Welcome Card - HOME PAGE */
+        .welcome-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid var(--primary-red);
+        }
+        .welcome-card h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .offer-box {
+            background: #0f1222;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.2rem 0;
+            border: 1px solid #2a2f4e;
+        }
+        .support-box {
+            background: #0b0e1a;
+            padding: 1.2rem;
+            border-radius: 20px;
+            margin-top: 1.5rem;
+            border-top: 2px solid var(--primary-red);
+        }
+
+        /* Category Pages (hidden by default) */
+        .category-page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .category-page.active-page {
+            display: block;
+        }
+
+        /* Home page container */
+        .home-page {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .home-page.hidden-home {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary-red);
+            padding-left: 20px;
+        }
+
+        /* Grids */
+        .ranks-grid, .coins-grid, .crates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.8rem;
+        }
+        .rank-card, .coin-card, .crate-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: 0.25s;
+            border: 1px solid #232842;
+        }
+        .rank-card:hover, .coin-card:hover, .crate-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -12px rgba(30, 64, 240, 0.3);
+        }
+        .rank-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin: 0 auto 1rem;
+            background: #05070f;
+            border-radius: 50%;
+            padding: 10px;
+        }
+        .rank-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary-blue);
+        }
+        .kit-logo {
+            width: 60px;
+            margin-top: 12px;
+            border-radius: 12px;
+            background: #0b0d14;
+            padding: 5px;
+        }
+        .coin-amount {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .badge {
+            background: var(--primary-red);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid #1f2a44;
+            color: #8b9bff;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .top-nav {
+                padding: 0.8rem 1rem;
+            }
+            .logo-small span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation with Triple Line Menu and Social Icons -->
+    <div class="top-nav">
+        <div class="logo-small">
+            <img src="https://cdn.discordapp.com/attachments/1469288291164622888/1510603281205035098/copy_825F5513-4116-410B-89F3-3174DAB940E8.png?ex=6a1d6a6f&is=6a1c18ef&hm=8c29972b5faa0dac02da663e717af79d732909c84f41aad03b091f80ef3a4e3c&" alt="TRIFORGE">
+            <span>TRIFORGE NETWORK</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <!-- Social Icons -->
+            <div class="social-icons">
+                <a href="https://discord.gg/Wxekec7Bs4" target="_blank"><i class="fab fa-discord"></i></a>
+                <a href="https://www.youtube.com/@TRIFORGENetwork" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.instagram.com/triforge_1" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <!-- TRIPLE LINE HAMBURGER MENU -->
+            <div class="category-dropdown">
+                <button class="menu-toggle" id="menuBtn">
+                    <i class="fas fa-bars"></i> <span>Categories</span>
+                </button>
+                <div class="dropdown-content" id="dropdownMenu">
+                    <a href="#" data-category="home"><i class="fas fa-home"></i> HOME</a>
+                    <a href="#" data-category="ranks"><i class="fas fa-crown"></i> RANKS</a>
+                    <a href="#" data-category="coins"><i class="fas fa-coins"></i> COINS</a>
+                    <a href="#" data-category="crates"><i class="fas fa-key"></i> CRATES KEYS</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Banner (visible on all pages) -->
+        <div class="hero-banner">
+            <img src="https://cdn.discordapp.com/attachments/1469288291164622888/1510611464094748792/IMG_1857.gif?ex=6a1d720e&is=6a1c208e&hm=aba152fe85e1696bc1a0ca66651555c79f9e2982ae2946e5774064b701c2718b&" alt="TRIFORGE BANNER">
+        </div>
+
+        <!-- HOME PAGE -->
+        <div id="homePage" class="home-page">
+            <div class="welcome-card">
+                <h1>WELCOME TO THE OFFICIAL <br> TRIFORGE NETWORK STORE</h1>
+                <p>TRIFORGE NETWORK is a free-to-play Public Minecraft Server for ASIA. Items can be purchased here to enhance gameplay and grant the player various special perks.</p>
+                <div class="offer-box">
+                    <strong>🔥 What we offer ?</strong><br>
+                    We offer <span style="color:#f97316;">Lifesteal</span> and <span style="color:#ef4444;">PvP</span> — Many more Coming soon.
+                </div>
+                <p><i class="fas fa-arrow-right"></i> Click the <strong style="color:#1e40f0;">☰ Categories</strong> button above to choose Ranks, Coins, or Crates Keys.</p>
+                <div class="support-box">
+                    <strong><i class="fas fa-life-ring"></i> SUPPORT</strong><br>
+                    Need any questions answered before checkout? Waited more than 20 minutes but your package still has not arrived? Ask the community/staff on Discord, or for payment support, submit a support ticket on our Discord Server. You can also contact us on our Public Contact Email: <strong>official.triforge@gmail.com</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY PAGE: RANKS (hidden by default) -->
+        <div id="ranksPage" class="category-page">
+            <div class="section-title"><i class="fas fa-crown" style="color:#dc2626;"></i> 👑 Choose Your Rank</div>
+            <div class="ranks-grid">
+                <!-- RAJA -->
+                <div class="rank-card">
+                    <img class="rank-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510603187256819833/IMG_1860.png?ex=6a1d6a59&is=6a1c18d9&hm=0294fb756573f71ad912120a153bd7731b7baa36badfea4ab2ea16d860b5d731&" alt="RAJA">
+                    <div class="rank-name">RAJA</div>
+                    <div class="price">$1.99 dollar</div>
+                    <img class="kit-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510613163463409814/IMG_1873.png?ex=6a1d73a4&is=6a1c2224&hm=3cf2d0a0e0023f8afb592572132996fd689d193b61e22fad88a0b436edd82a6e&" alt="kit">
+                    <div class="badge">✦ Kit Included</div>
+                </div>
+                <!-- GOD with updated icon -->
+                <div class="rank-card">
+                    <img class="rank-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510603153157128402/IMG_1864.png?ex=6a1d6a51&is=6a1c18d1&hm=f8b0d514cd1dfad1f1ae417566142aea7d062f8c1d9567bcf7c7853a95a43d0d&" alt="GOD">
+                    <div class="rank-name">GOD</div>
+                    <div class="price">$1.49 dollar</div>
+                    <img class="kit-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510605142741749861/IMG_1870.png?ex=6a1d6c2b&is=6a1c1aab&hm=92f786f04cbd2efb95c3fceec7b8494adcfa38f744bf21fe647093456c2e8005&" alt="kit">
+                    <div class="badge">✦ Divine Kit</div>
+                </div>
+                <!-- LEGEND -->
+                <div class="rank-card">
+                    <img class="rank-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510603170236203090/IMG_1863.png?ex=6a1d6a55&is=6a1c18d5&hm=5f2d2010ce98b2de085a2b09e4d1bc3b5cde9323631b11b973eec918de4a6fdb&" alt="LEGEND">
+                    <div class="rank-name">LEGEND</div>
+                    <div class="price">$1.00 dollar</div>
+                    <img class="kit-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510605148580347924/IMG_1869.png?ex=6a1d6c2d&is=6a1c1aad&hm=9bdf7422f38b26960bc8941d7ca594d4be07597d6fe7bc90a75c1d104cbf6526&" alt="kit">
+                    <div class="badge">✦ Epic Kit</div>
+                </div>
+                <!-- ELITE -->
+                <div class="rank-card">
+                    <img class="rank-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510603200724598914/IMG_1861.png?ex=6a1d6a5c&is=6a1c18dc&hm=6fd9ec0367cdd569b9db7915600b03508ca5742b59dc6c4a589f8b905d5f9c05&" alt="ELITE">
+                    <div class="rank-name">ELITE</div>
+                    <div class="price">$0.59 dollar</div>
+                    <div class="badge">⭐ Value Rank</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY PAGE: COINS -->
+        <div id="coinsPage" class="category-page">
+            <div class="section-title"><i class="fas fa-coins" style="color:#1e40f0;"></i> 💰 In-Game Coins</div>
+            <div class="coins-grid">
+                <div class="coin-card"><div class="coin-amount">700 ⚡ Coins</div><div class="price">$0.49 dollar</div></div>
+                <div class="coin-card"><div class="coin-amount">1400 ⚡ Coins</div><div class="price">$0.99 dollar</div></div>
+                <div class="coin-card"><div class="coin-amount">3000 ⚡ Coins</div><div class="price">$1.99 dollar</div></div>
+                <div class="coin-card"><div class="coin-amount">10000 ⚡ Coins</div><div class="price">$2.99 dollar</div></div>
+            </div>
+        </div>
+
+        <!-- CATEGORY PAGE: CRATES KEYS -->
+        <div id="cratesPage" class="category-page">
+            <div class="section-title"><i class="fas fa-key" style="color:#dc2626;"></i> 🔑 Mystery Crates Keys</div>
+            <div class="crates-grid">
+                <div class="crate-card">
+                    <img class="rank-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510624708004155412/copy_988D817C-E1BA-416E-A372-87007470E17A.png?ex=6a1d7e64&is=6a1c2ce4&hm=626ddf85f23d141e14aa36385b595d234a4e0897cf938226a1fb194d8b7a3bd1&" alt="Monthly Crate">
+                    <div class="rank-name" style="font-size:1.4rem;">Monthly Crate</div>
+                    <div class="price">$1.00 dollar</div>
+                </div>
+                <div class="crate-card">
+                    <img class="rank-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510624722738745544/copy_FA76E946-74DF-43ED-B548-03B174019F48.png?ex=6a1d7e67&is=6a1c2ce7&hm=9ce08ab82ce48148e8de11186c98ffffeca421e5106d6650b426f376bfa40122&" alt="Special Crate">
+                    <div class="rank-name" style="font-size:1.4rem;">Special Crate</div>
+                    <div class="price">$0.65 dollar</div>
+                </div>
+                <div class="crate-card">
+                    <img class="rank-logo" src="https://cdn.discordapp.com/attachments/1469288291164622888/1510624770268336239/BDF5813A-CC76-44D9-9E25-861C72582C1B.png?ex=6a1d7e73&is=6a1c2cf3&hm=4c7c431637dea58b25239e82117dc8a003b62eac8fe340201531082c6051b36c&" alt="Flux Crate">
+                    <div class="rank-name" style="font-size:1.4rem;">Flux Crate</div>
+                    <div class="price">$0.50 dollar</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 TRIFORGE NETWORK — All rights reserved.</p>
+            <p>⚡ Made by ELIMIN ⚡</p>
+            <p style="font-size:0.75rem; margin-top: 6px;"><i class="fas fa-server"></i> Asia's finest Lifesteal & PvP experience</p>
+        </footer>
+    </div>
+
+    <script>
+        // Get elements
+        const menuBtn = document.getElementById('menuBtn');
+        const dropdown = document.getElementById('dropdownMenu');
+        const homePage = document.getElementById('homePage');
+        const ranksPage = document.getElementById('ranksPage');
+        const coinsPage = document.getElementById('coinsPage');
+        const cratesPage = document.getElementById('cratesPage');
+
+        // Function to show only selected page, hide all others
+        function showPage(pageType) {
+            // Hide all pages
+            homePage.classList.add('hidden-home');
+            ranksPage.classList.remove('active-page');
+            coinsPage.classList.remove('active-page');
+            cratesPage.classList.remove('active-page');
+            
+            // Show selected page
+            if (pageType === 'home') {
+                homePage.classList.remove('hidden-home');
+            } else if (pageType === 'ranks') {
+                ranksPage.classList.add('active-page');
+            } else if (pageType === 'coins') {
+                coinsPage.classList.add('active-page');
+            } else if (pageType === 'crates') {
+                cratesPage.classList.add('active-page');
+            }
+        }
+
+        // Toggle dropdown menu when clicking triple line button
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menuBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Handle category selection from dropdown
+        document.querySelectorAll('.dropdown-content a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = link.getAttribute('data-category');
+                showPage(category);
+                dropdown.classList.remove('show'); // close dropdown after selection
+            });
+        });
+
+        // Initially, only home page is visible (default state)
+        // Home page is visible, category pages are hidden
+    </script>
+</body>
+</html>
